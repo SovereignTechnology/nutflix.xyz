@@ -3,30 +3,38 @@
 Landing page for **nutflix.xyz** — a single static `public/index.html` with no
 build step, no JS and no dependencies.
 
-The page describes the product, explains each Nutflix repository in plain
-language with a link to its code on GitHub, shows how the repositories fit
-together, and lists the NFX protocol suite and the current status.
+The page is short on purpose, about 150 words in three blocks: what Nutflix is,
+one card per repository with a link to its code on GitHub, and a dated status
+list. Detail belongs in each repository's README, not here.
 
 It is public-safe by design. The only addresses on it are public ones: the
-GitHub repositories, the web player at `web.nutflix.xyz` and Sovereign
-Technology's own site, `www.sovtech.pro`. It deliberately
-contains no IPs and no internal infrastructure details.
+GitHub repositories, the web player at `web.nutflix.xyz`, the two nsite
+gateways that serve the published web player, and Sovereign Technology's own
+site, `www.sovtech.pro`. It deliberately contains no IPs and no internal
+infrastructure details.
 
 ## What the page lists
 
 | Repository | Card |
 |------------|------|
-| `SovereignTechnology/nutflix` (was `nfx`) | The open standard, and the Rust engine that runs it |
+| `SovereignTechnology/nutflix` (was `nfx`) | The open protocol and the Rust node |
 | `SovereignTechnology/nutflix-pear` | The desktop app |
-| `SovereignTechnology/nutflix-runtime` | The app with no download server (pre-alpha) |
+| `SovereignTechnology/nutflix-runtime` | The app, installed from a `pear://` link (pre-alpha) |
 | `SovereignTechnology/nutflix-nsite` | The web player, published on Nostr |
 
-This repository is deliberately not listed.
+This repository is deliberately not listed, and neither is `nutflix-dist`
+until its package repositories serve something.
 
 When a repository is added, or one changes state (a first release, the nsite
-going live), edit its card and its status pill. The page names no version
-numbers, so a release needs no edit: it links to each Releases page instead.
-The protocol list follows the table in nutflix's `spec/README.md`.
+going live), edit its card, its status pill and its row in the status list, and
+set the date in the Status heading (the `<time>` element) to the day the facts
+were checked. The page names no version numbers, so a release needs no edit: it
+links to each Releases page instead. The protocol documents are not listed: the
+Spec link on the `nutflix` card goes to them.
+
+The `nutflix-nsite` card links the web player on two nsite gateways, at
+`https://<npub>.<gateway>/` with the key in nutflix-nsite's `publisher.npub`.
+List only gateways that nutflix-nsite's `gateways-status.md` marks as working.
 
 ## Remotes
 
